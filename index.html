@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>春日部動感小舖｜蠟筆小新盲盒＆公仔專賣店</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FFFDF4;
+      --shin-red: #FF4757;
+      --shin-yellow: #FFD32A;
+      --chocobi-green: #2ED573;
+      --chocobi-mint: #E6FFF0;
+      --sky-blue: #37A2FF;
+      --peach-pink: #FF85A2;
+      --ink: #23272F;
+      --muted: #5F6673;
+      --card-bg: #FFFFFF;
+      --shadow-comic: 5px 5px 0px #23272F;
+      --shadow-comic-sm: 3px 3px 0px #23272F;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(#FFD32A 1.6px, transparent 1.6px),
+        radial-gradient(#FF85A2 1.6px, #FFFDF4 1.6px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* 頂部跑馬燈公告 */
+    .top-ticker {
+      background: var(--ink);
+      color: var(--shin-yellow);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      text-align: center;
+      letter-spacing: 0.5px;
+    }
+
+    /* 導覽列 */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(255, 253, 244, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 3px solid var(--ink);
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      background: var(--shin-red);
+      border: 3px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: var(--shadow-comic-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      transform: rotate(-5deg);
+      transition: transform 0.25s ease;
+    }
+
+    .brand:hover .brand-logo {
+      transform: rotate(8deg) scale(1.06);
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-weight: 800;
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      padding: 10px 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+      box-shadow: var(--shadow-comic-sm);
+      font-size: 0.94rem;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: var(--shadow-comic);
+    }
+
+    .btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--ink);
+    }
+
+    .btn-primary {
+      background: var(--shin-yellow);
+    }
+
+    .btn-gacha {
+      background: linear-gradient(135deg, #FF4757 0%, #FF6B81 100%);
+      color: #FFFFFF;
+      animation: pulseGlow 2.2s infinite;
+    }
+
+    .btn-green {
+      background: var(--chocobi-green);
+      color: var(--ink);
+    }
+
+    .btn-white {
+      background: #FFFFFF;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    /* 主視覺 Hero 區塊 */
+    .hero {
+      max-width: 1240px;
+      margin: 26px auto 20px;
+      padding: 0 20px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #FFF3B0 0%, #FFE0E9 55%, #DDF5FF 100%);
+      border: 4px solid var(--ink);
+      border-radius: 30px;
+      box-shadow: 8px 8px 0px var(--ink);
+      padding: 36px 32px;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 28px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--chocobi-green);
+      border: 2.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.85rem;
+      font-weight: 900;
+      margin-bottom: 14px;
+      box-shadow: 2px 2px 0px var(--ink);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+      font-weight: 900;
+      line-height: 1.22;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 span {
+      color: var(--shin-red);
+      text-shadow: 2px 2px 0px #FFFFFF;
+    }
+
+    .hero p {
+      font-size: 1.02rem;
+      color: #363C47;
+      margin-bottom: 22px;
+      font-weight: 500;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .stat-pill {
+      background: #FFFFFF;
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      padding: 8px 14px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      box-shadow: var(--shadow-comic-sm);
+    }
+
+    .hero-showcase {
+      background: #FFFFFF;
+      border: 3.5px solid var(--ink);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: var(--shadow-comic);
+      text-align: center;
+      position: relative;
+    }
+
+    .mystery-box-icon {
+      font-size: 4.5rem;
+      display: inline-block;
+      animation: floatBox 2.6s ease-in-out infinite;
+    }
+
+    @keyframes floatBox {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-10px) rotate(4deg); }
+    }
+
+    /* 本地圖片快速綁定工具列 */
+    .upload-banner {
+      max-width: 1240px;
+      margin: 0 auto 22px;
+      padding: 0 20px;
+    }
+
+    .upload-box {
+      background: #EBF8FF;
+      border: 3px dashed var(--sky-blue);
+      border-radius: 20px;
+      padding: 16px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .upload-box.drag-over {
+      background: #D0F0FF;
+      border-color: var(--shin-red);
+      transform: scale(1.01);
+    }
+
+    .upload-info {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .upload-info small {
+      display: block;
+      color: var(--muted);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    /* 篩選與搜尋區 */
+    .controls-section {
+      max-width: 1240px;
+      margin: 0 auto 24px;
+      padding: 0 20px;
+    }
+
+    .controls-wrap {
+      background: #FFFFFF;
+      border: 3px solid var(--ink);
+      border-radius: 20px;
+      padding: 16px 20px;
+      box-shadow: var(--shadow-comic-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      font-family: inherit;
+      background: #F4F5F7;
+      border: 2.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 7px 15px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      color: var(--ink);
+    }
+
+    .filter-btn:hover {
+      background: #FFEAA7;
+    }
+
+    .filter-btn.active {
+      background: var(--shin-red);
+      color: #FFFFFF;
+      box-shadow: 2px 2px 0px var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 240px;
+      flex: 1;
+      max-width: 320px;
+    }
+
+    .search-box input {
+      width: 100%;
+      font-family: inherit;
+      padding: 9px 14px 9px 38px;
+      border: 2.5px solid var(--ink);
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      outline: none;
+      background: #FFFDF8;
+    }
+
+    .search-box input:focus {
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(255, 211, 42, 0.55);
+    }
+
+    .search-box span {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1rem;
+    }
+
+    /* 商品網格 */
+    .catalog-section {
+      max-width: 1240px;
+      margin: 0 auto 48px;
+      padding: 0 20px;
+    }
+
+    .grid-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      font-weight: 800;
+      font-size: 0.96rem;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border: 3.5px solid var(--ink);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-comic);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 8px 8px 0px var(--ink);
+    }
+
+    .card-media {
+      position: relative;
+      height: 250px;
+      background: linear-gradient(180deg, #FFF7D6 0%, #FFEFEF 100%);
+      border-bottom: 3px solid var(--ink);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .product-card:hover .card-media img {
+      transform: scale(1.05);
+    }
+
+    .svg-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .tag-top-left {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--shin-yellow);
+      border: 2.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      box-shadow: 2px 2px 0px var(--ink);
+      z-index: 2;
+    }
+
+    .tag-top-right {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--shin-red);
+      color: #FFFFFF;
+      border: 2.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      box-shadow: 2px 2px 0px var(--ink);
+      z-index: 2;
+    }
+
+    .img-swap-btn {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      z-index: 2;
+      transition: background 0.15s ease;
+    }
+
+    .img-swap-btn:hover {
+      background: var(--shin-yellow);
+    }
+
+    .card-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .series-badge {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--chocobi-mint);
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      padding: 2px 9px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #0D6E3B;
+    }
+
+    .title-zh {
+      font-size: 1.18rem;
+      font-weight: 900;
+      line-height: 1.32;
+      color: var(--ink);
+    }
+
+    .title-langs {
+      background: #F8F9FA;
+      border: 2px solid #E2E6EC;
+      border-radius: 12px;
+      padding: 8px 11px;
+      font-size: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .title-langs div {
+      display: flex;
+      gap: 6px;
+      align-items: baseline;
+    }
+
+    .lang-label {
+      font-weight: 900;
+      color: var(--shin-red);
+      flex-shrink: 0;
+      font-size: 0.75rem;
+    }
+
+    .lang-label.vi {
+      color: #0984E3;
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 0.82rem;
+    }
+
+    .spec-item {
+      background: #FFFDF4;
+      border: 2px solid #EAE6D7;
+      border-radius: 10px;
+      padding: 7px 10px;
+    }
+
+    .spec-item strong {
+      display: block;
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+
+    .spec-item span {
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .highlight-text {
+      font-size: 0.88rem;
+      color: #404652;
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      gap: 10px;
+      margin-top: 6px;
+      padding-top: 12px;
+      border-top: 2px dashed #E4E4E4;
+    }
+
+    .card-footer .btn {
+      flex: 1;
+      justify-content: center;
+      padding: 9px 12px;
+      font-size: 0.86rem;
+    }
+
+    /* 彈窗 Modal 共用樣式 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 29, 36, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-panel {
+      background: #FFFDF7;
+      border: 4px solid var(--ink);
+      border-radius: 28px;
+      box-shadow: 10px 10px 0px var(--ink);
+      max-width: 720px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      position: relative;
+      padding: 26px;
+      animation: popUp 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popUp {
+      from { transform: scale(0.86); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2.5px solid var(--ink);
+      background: var(--shin-yellow);
+      font-size: 1.2rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 2px 2px 0px var(--ink);
+    }
+
+    .modal-close:hover {
+      background: var(--shin-red);
+      color: #FFFFFF;
+    }
+
+    /* 線上開盲盒舞台 */
+    .gacha-stage {
+      text-align: center;
+      padding: 12px 6px;
+    }
+
+    .gacha-box-wrapper {
+      margin: 20px auto;
+      width: 220px;
+      height: 220px;
+      background: linear-gradient(145deg, #FFD32A 0%, #FF9F43 100%);
+      border: 4px solid var(--ink);
+      border-radius: 26px;
+      box-shadow: 8px 8px 0px var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      user-select: none;
+      transition: transform 0.2s ease;
+    }
+
+    .gacha-box-wrapper:hover {
+      transform: scale(1.04) rotate(-2deg);
+    }
+
+    .gacha-box-wrapper.shaking {
+      animation: shakeHard 0.55s ease-in-out infinite;
+    }
+
+    @keyframes shakeHard {
+      0% { transform: rotate(0deg) scale(1.02); }
+      20% { transform: rotate(-10deg) translateX(-6px); }
+      40% { transform: rotate(10deg) translateX(6px); }
+      60% { transform: rotate(-8deg) translateY(-5px); }
+      80% { transform: rotate(8deg) translateY(3px); }
+      100% { transform: rotate(0deg) scale(1.02); }
+    }
+
+    .gacha-ribbon {
+      position: absolute;
+      top: -14px;
+      background: var(--shin-red);
+      color: #FFFFFF;
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 0.85rem;
+      font-weight: 900;
+    }
+
+    .gacha-result-card {
+      background: #FFFFFF;
+      border: 3.5px solid var(--ink);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--shadow-comic);
+      margin-top: 14px;
+      text-align: left;
+    }
+
+    .rarity-banner {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 2.5px solid var(--ink);
+      font-weight: 900;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    .rarity-common { background: #DFF9FB; color: #130F40; }
+    .rarity-rare { background: #FFD32A; color: #23272F; }
+    .rarity-secret {
+      background: linear-gradient(90deg, #FF4757, #FFA502, #2ED573, #37A2FF);
+      color: #FFFFFF;
+      text-shadow: 1px 1px 0px #23272F;
+    }
+
+    .gacha-result-grid {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .gacha-img-box {
+      width: 200px;
+      height: 200px;
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      overflow: hidden;
+      background: #FFF8DC;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gacha-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* 我的戰利品櫃 */
+    .collection-drawer {
+      max-width: 1240px;
+      margin: 0 auto 50px;
+      padding: 0 20px;
+    }
+
+    .collection-card {
+      background: #FFFFFF;
+      border: 3.5px solid var(--ink);
+      border-radius: 24px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow-comic);
+    }
+
+    .shelf-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .shelf-chip {
+      background: #FFF9DC;
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 2px 2px 0px var(--ink);
+    }
+
+    .shelf-chip.secret {
+      background: #FFE0E6;
+      border-color: var(--shin-red);
+    }
+
+    /* 頁尾 */
+    footer {
+      background: var(--ink);
+      color: #FFFFFF;
+      text-align: center;
+      padding: 28px 20px;
+      font-size: 0.9rem;
+    }
+
+    footer strong {
+      color: var(--shin-yellow);
+    }
+
+    /* 彩紙動畫 */
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 14px;
+      z-index: 999;
+      pointer-events: none;
+      animation: confettiFall 2.2s linear forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+
+    @media (max-width: 860px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+        padding: 24px 20px;
+      }
+      .gacha-result-grid {
+        grid-template-columns: 1fr;
+      }
+      .gacha-img-box {
+        margin: 0 auto;
+      }
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-ticker">
+    🌟 歡迎光臨春日部動感小舖！全館收錄 11 大正版蠟筆小新盲盒與公仔系列 ‧ 支援線上即時開盲盒抽隱藏款 🎁
+  </div>
+
+  <nav class="navbar">
+    <div class="brand">
+      <div class="brand-logo">🖍️</div>
+      <div>
+        <div class="brand-title">春日部動感小舖</div>
+        <div class="brand-sub">蠟筆小新盲盒 ＆ 公仔夢幻專賣店</div>
+      </div>
+    </div>
+
+    <div class="nav-actions">
+      <button class="btn btn-white" onclick="document.getElementById('batchFileInput').click()">
+        🖼️ 匯入我的 11 張商品圖
+      </button>
+      <button class="btn btn-gacha" onclick="openGachaModal(null)">
+        🎁 線上開盲盒（隨機抽）
+      </button>
+    </div>
+  </nav>
+
+  <!-- 隱藏的多圖選擇器與單圖替換器 -->
+  <input type="file" id="batchFileInput" accept="image/*" multiple style="display:none" onchange="handleBatchUpload(this.files)" />
+  <input type="file" id="singleFileInput" accept="image/*" style="display:none" onchange="handleSingleUpload(this.files)" />
+
+  <!-- 主視覺區 -->
+  <header class="hero">
+    <div class="hero-card">
+      <div>
+        <div class="hero-badge">⭐ 巧克比星人推薦 ‧ 正版潮流盲盒圖鑑</div>
+        <h1>把<span>野原新之助</span>的爆笑日常，全部裝進你的收藏櫃！</h1>
+        <p>
+          嚴選 TOP TOY、52TOYS 等超人氣品牌，收錄甜點烘焙、經典名場面、發條可動公仔、搪膠毛絨玩偶與迷你萌粒共 11 大系列。想知道自己今天歐氣有多強？快來體驗「線上開盲盒」吧！
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:12px;">
+          <button class="btn btn-gacha" style="font-size:1.05rem; padding:12px 24px;" onclick="openGachaModal(null)">
+            🎲 立即體驗：線上開盲盒
+          </button>
+          <a href="#catalog" class="btn btn-primary" style="font-size:1.05rem; padding:12px 22px;">
+            🧸 瀏覽全系列公仔
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-pill">📦 精選 11 大主題系列</div>
+          <div class="stat-pill">✨ 含珍稀隱藏款機率設定</div>
+          <div class="stat-pill">💰 新台幣 NT$120 起</div>
+        </div>
+      </div>
+
+      <div class="hero-showcase">
+        <div class="mystery-box-icon">🎁</div>
+        <h3 style="font-size:1.2rem; font-weight:900; margin-top:6px;">今日幸運盲盒機</h3>
+        <p style="font-size:0.88rem; color:var(--muted); margin:6px 0 14px;">
+          點擊下方按鈕搖一搖盲盒，測試能不能一發抽中「隱藏版大獎」！
+        </p>
+        <button class="btn btn-green" style="width:100%; justify-content:center;" onclick="openGachaModal(null)">
+          ⚡ 我要試手氣抽一盒
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 本地圖片綁定提示區 -->
+  <section class="upload-banner">
+    <div class="upload-box" id="dropZone">
+      <div class="upload-info">
+        📸 <strong>圖片小幫手：直接拖曳您附上的 11 張圖片到此處，或點擊右側按鈕一次選取！</strong>
+        <small>
+          亦可將圖片命名為 <code>1.png</code>～<code>11.png</code>（或 <code>.jpg</code>）放於同一資料夾自動讀取；各卡片右下角也可單獨更換圖片。
+        </small>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-white" onclick="document.getElementById('batchFileInput').click()">📂 選擇 11 張圖片</button>
+        <button class="btn btn-white" onclick="resetCustomImages()" title="恢復預設狀態">🔄 重設圖片</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 篩選與搜尋 -->
+  <section class="controls-section" id="catalog">
+    <div class="controls-wrap">
+      <div class="filter-pills" id="filterPills">
+        <button class="filter-btn active" data-cat="all">🌈 全部系列 (11)</button>
+        <button class="filter-btn" data-cat="figure">🧸 盒玩公仔</button>
+        <button class="filter-btn" data-cat="plush">🐻 搪膠毛絨</button>
+        <button class="filter-btn" data-cat="scene">🎬 經典場景</button>
+        <button class="filter-btn" data-cat="interactive">⚙️ 發條＆萌粒</button>
+      </div>
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" id="searchInput" placeholder="搜尋系列、中文/英文/越南語名稱..." oninput="renderProducts()" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 商品展示網格 -->
+  <main class="catalog-section">
+    <div class="grid-header">
+      <div id="resultCount">顯示 11 款商品系列</div>
+      <div style="color:var(--muted); font-size:0.85rem;">💡 點擊卡片「查看詳情」或直接線上抽盲盒</div>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+  </main>
+
+  <!-- 我的開盒戰利品櫃 -->
+  <section class="collection-drawer">
+    <div class="collection-card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+        <div>
+          <h2 style="font-size:1.35rem; font-weight:900;">🏆 我的線上開盲盒戰利品櫃</h2>
+          <p style="font-size:0.88rem; color:var(--muted); font-weight:600;" id="collectionSummary">
+            您目前尚未抽盒，快點擊「線上開盲盒」開始收集吧！
+          </p>
+        </div>
+        <button class="btn btn-white" style="font-size:0.84rem; padding:7px 14px;" onclick="clearCollection()">🗑️ 清空紀錄</button>
+      </div>
+      <div class="shelf-items" id="shelfItems"></div>
+    </div>
+  </section>
+
+  <footer>
+    <strong>春日部動感小舖 ‧ 蠟筆小新盲盒＆公仔專門店</strong><br />
+    © 2026 Kasukabe Toy Shop Showcase ‧ 僅供商品介紹與線上趣味抽盒體驗使用（價格均為新台幣參考售價）
+  </footer>
+
+  <!-- 線上開盲盒互動彈窗 -->
+  <div class="modal-backdrop" id="gachaModal">
+    <div class="modal-panel">
+      <button class="modal-close" onclick="closeModal('gachaModal')">✕</button>
+      <div class="gacha-stage">
+        <div style="font-size:0.85rem; font-weight:900; color:var(--shin-red); letter-spacing:1px;">
+          ONLINE BLIND BOX SIMULATOR
+        </div>
+        <h2 style="font-size:1.65rem; font-weight:900; margin:4px 0 6px;" id="gachaModalTitle">
+          🎁 線上開盲盒：命運的盲抽時刻！
+        </h2>
+        <p style="font-size:0.92rem; color:var(--muted);" id="gachaSubtitle">
+          點擊下方的驚喜盲盒，搖一搖、拆開看看今天抽到哪一款小新！
+        </p>
+
+        <div id="gachaBoxArea">
+          <div class="gacha-box-wrapper" id="gachaBox" onclick="triggerPull()">
+            <div class="gacha-ribbon">點我拆盒！</div>
+            <div style="font-size:4.4rem;" id="gachaBoxEmoji">📦</div>
+            <div style="font-weight:900; font-size:1.05rem; margin-top:8px;" id="gachaBoxLabel">
+              隨機全系列盲盒
+            </div>
+          </div>
+          <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:10px;">
+            <button class="btn btn-gacha" id="pullBtn" onclick="triggerPull()">✨ 搖盒並拆開盲盒！</button>
+            <button class="btn btn-white" onclick="openGachaModal(null)">🔀 切換為全系列隨機</button>
+          </div>
+        </div>
+
+        <div id="gachaResultArea" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 商品詳情彈窗 -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal-panel">
+      <button class="modal-close" onclick="closeModal('detailModal')">✕</button>
+      <div id="detailContent"></div>
+    </div>
+  </div>
+
+  <script>
+    // 11 款附圖產品完整資料（對應圖 1 ~ 圖 11）
+    const PRODUCTS = [
+      {
+        id: 1,
+        category: "figure",
+        categoryName: "盒玩公仔",
+        brand: "TOP TOY",
+        collection: "TOP TOY 美味春日部系列",
+        nameZh: "蠟筆小新「美味春日部」甜點烘焙盲盒",
+        nameEn: "Crayon Shin-chan Delicious Kasukabe Series",
+        nameVi: "Bộ sưu tập Shin-chan Kasukabe Ngon Miệng",
+        material: "PVC / ABS 精緻塗裝",
+        size: "高約 8 – 10 cm",
+        priceTWD: 320,
+        boxPriceTWD: 1880,
+        oddsText: "常規 1/6（隱藏款約 1/72）",
+        secretName: "黃金叉子小新國王特別款",
+        highlights: "以烘焙坊與下午茶為主題！包含麵包師小新與小白麵包、手拿大金叉的國王小新、抱著粉紅草莓的甜點小新、咖啡拉花師與櫻桃布丁等造型，配色粉嫩治癒，擺在書桌超吸睛！",
+        sampleModels: ["國王大金叉小新", "麵包師與小白麵包", "粉紅草莓甜心小新", "焦糖櫻桃布丁小新", "咖啡師與小白拿鐵", "清涼汽水杯小新"],
+        svgTheme: { bg: "#FFE8D6", accent: "#FF6B6B", icon: "🍓", subIcon: "🥐", label: "美味春日部烘焙坊" }
+      },
+      {
+        id: 2,
+        category: "figure",
+        categoryName: "盒玩公仔",
+        brand: "TOP TOY",
+        collection: "TOP TOY 古早新日常系列",
+        nameZh: "蠟筆小新「古早新日常」爆笑經典盲盒",
+        nameEn: "Crayon Shin-chan Retro Daily Life Series",
+        nameVi: "Bộ sưu tập Nhật Ký Tuổi Thơ Shin-chan",
+        material: "PVC / ABS 霧面質感",
+        size: "高約 7 – 9 cm",
+        priceTWD: 300,
+        boxPriceTWD: 1750,
+        oddsText: "常規 1/6（隱藏款約 1/72）",
+        secretName: "初代復古配色驚喜款",
+        highlights: "致敬早期蠟筆小新動畫的復古圓潤畫風！重現經典「光屁屁外星人」吐舌扭屁屁名場面，以及被媽媽敲出兩顆大腫包、坐在黃色小板凳上委屈發呆的爆笑神情，幽默感爆棚！",
+        sampleModels: ["露屁屁外星人舞", "頭頂雙包小板凳", "復古吃飯飯小新", "搞怪吐舌日常"],
+        svgTheme: { bg: "#FFF3BF", accent: "#FF922B", icon: "🍑", subIcon: "💢", label: "古早新日常爆笑名場面" }
+      },
+      {
+        id: 3,
+        category: "figure",
+        categoryName: "盒玩公仔",
+        brand: "52TOYS",
+        collection: "52TOYS 心點時間 (Dessert Time) 系列",
+        nameZh: "蠟筆小新「心點時間」甜蜜派對盲盒",
+        nameEn: "52TOYS Crayon Shin-chan Dessert Time Series",
+        nameVi: "Bộ sưu tập Giờ Ăn Vặt Ngọt Ngào Shin-chan",
+        material: "PVC / ABS 環保樹脂",
+        size: "高約 7 – 9.5 cm",
+        priceTWD: 280,
+        boxPriceTWD: 2160,
+        oddsText: "常規 1/8（隱藏款約 1/96）",
+        secretName: "脆皮甜筒／100%牛奶小白",
+        highlights: "小新徹底融化在各種可口點心中！無論是戴著星星奶油帽坐在杯子蛋糕裡、夾進雙層漢堡、泡在日式草莓刨冰裡，還是騎著肥嘟嘟左衛門糖果、裝進爆米花桶，每款都甜度滿分！",
+        sampleModels: ["星願杯子蛋糕", "漢堡夾心小新", "日式刨冰小新", "波板糖左衛門", "動感爆米花桶", "巧克比鱷魚雪糕筒"],
+        svgTheme: { bg: "#FFD6E7", accent: "#F06595", icon: "🧁", subIcon: "🍿", label: "Dessert Time 心點時間" }
+      },
+      {
+        id: 4,
+        category: "figure",
+        categoryName: "盒玩公仔",
+        brand: "TOP TOY",
+        collection: "TOP TOY 動感玩具城系列",
+        nameZh: "蠟筆小新「動感玩具城」童年樂園盲盒",
+        nameEn: "TOP TOY Crayon Shin-chan Dynamic Toy City Series",
+        nameVi: "Bộ sưu tập Thành Phố Đồ Chơi Năng Động",
+        material: "PVC / ABS（部分含可動結構）",
+        size: "高約 5.5 – 8.5 cm",
+        priceTWD: 350,
+        boxPriceTWD: 2040,
+        oddsText: "常規 1/6（隱藏款約 1/72）",
+        secretName: "神秘飛行基地特別款",
+        highlights: "把小新的房間變成夢幻玩具城！包含戴著竹蜻蜓乘著白雲飛翔、披雨衣抱著小白拿大手電筒探險、騎乘動感超人彈簧搖搖馬、發條康達姆機器人，以及電視機與雙人蹺蹺板組合！",
+        sampleModels: ["白雲竹蜻蜓飛行員", "深夜手電筒與小白", "動感超人搖搖馬", "康達姆發條機器人", "電視看超人小新", "草地公園蹺蹺板"],
+        svgTheme: { bg: "#D8F5FF", accent: "#339AF0", icon: "🚁", subIcon: "📺", label: "動感玩具城遊樂園" }
+      },
+      {
+        id: 5,
+        category: "plush",
+        categoryName: "搪膠毛絨",
+        brand: "TOP TOY",
+        collection: "TOP TOY 經典回憶搪膠毛絨系列",
+        nameZh: "蠟筆小新「紫睡衣左衛門」搪膠毛絨公仔",
+        nameEn: "TOP TOY Crayon Shin-chan Pajama Pig Vinyl Plush",
+        nameVi: "Gấu Bông Mặt Vinyl Shin-chan Đồ Ngủ Heo Hồng",
+        material: "PVC 搪膠臉部 ＋ 親膚長毛絨",
+        size: "高約 14 – 16 cm",
+        priceTWD: 420,
+        boxPriceTWD: 2480,
+        oddsText: "常規 1/6（隱藏款約 1/72）",
+        secretName: "夢遊小新超稀有限定版",
+        highlights: "超人氣「搪膠＋毛絨」雙重質感！小新閉著雙眼、嘴角掛著大滴鼻涕泡熟睡中，身上穿著柔軟的薰衣草紫睡衣，頭頂還戴著肥嘟嘟左衛門粉色立體眼罩頭套，手感軟綿超好摸！",
+        sampleModels: ["紫色睡衣鼻涕泡小新（左衛門頭套）", "睡帽星星款", "晚安小熊款"],
+        svgTheme: { bg: "#EFE3FF", accent: "#9775FA", icon: "🐷", subIcon: "💤", label: "搪膠毛絨睡衣派對" }
+      },
+      {
+        id: 6,
+        category: "interactive",
+        categoryName: "發條＆萌粒",
+        brand: "52TOYS",
+        collection: "52TOYS 動感新生活發條系列",
+        nameZh: "蠟筆小新「動感新生活」發條可動盲盒",
+        nameEn: "52TOYS Crayon Shin-chan Dynamic New Life Wind-Up Series",
+        nameVi: "Bộ sưu tập Shin-chan Cuộc Sống Năng Động Có Dây Cót",
+        material: "ABS / PVC（內建機械發條）",
+        size: "高約 8 – 10 cm",
+        priceTWD: 315,
+        boxPriceTWD: 1260,
+        oddsText: "全套 4 款（單抽 1/4，一中盒 4 入不重複）",
+        secretName: "全 4 款皆為人氣可動主角",
+        highlights: "不只是擺件，更是真的會動的玩具！只要轉緊側面或背後發條，「不想起床」小新就會抱著鬧鐘往前爬行、「屁股扭扭」會左右搖擺、「賣力騎三輪車」還會載著紙箱裡的小白衝刺！",
+        sampleModels: ["不想起床爬行小新", "屁股扭扭律動小新", "綠色三輪車衝刺小新", "帶小白散步三輪車"],
+        svgTheme: { bg: "#FFF099", accent: "#20C997", icon: "🚲", subIcon: "⏰", label: "MOVE & GO 會動的發條公仔" }
+      },
+      {
+        id: 7,
+        category: "scene",
+        categoryName: "經典場景",
+        brand: "52TOYS",
+        collection: "52TOYS 大電影名場面系列",
+        nameZh: "蠟筆小新「大電影名場面」劇場版收藏盲盒",
+        nameEn: "52TOYS Crayon Shin-chan Classic Movie Moments Series",
+        nameVi: "Bộ sưu tập Cảnh Phim Điện Ảnh Kinh Điển Shin-chan",
+        material: "PVC / ABS 附專屬電影Logo底座",
+        size: "高約 8 – 11 cm",
+        priceTWD: 390,
+        boxPriceTWD: 2280,
+        oddsText: "常規 1/6（隱藏款約 1/72）",
+        secretName: "劇場版特別限定紀念場景",
+        highlights: "每一款都是老粉看到會感動落淚的劇場版名場面！收錄《不理不理王國》、《搞怪遊樂園》、《動感超人大戰高衩魔王》、《康達姆機器人》、《幽浮來襲》及《謎案！天下春日部學院》等經典瞬間！",
+        sampleModels: ["動感超人VS高衩魔王", "天下春日部學院櫻花樹", "奇異樂園小新魔法粉裝", "不理不理王國與魔神", "太空UFO小新與小白", "康達姆機器人與超人"],
+        svgTheme: { bg: "#E2E4EA", accent: "#E03131", icon: "🎬", subIcon: "🦸", label: "劇場版電影名場面重現" }
+      },
+      {
+        id: 8,
+        category: "plush",
+        categoryName: "搪膠毛絨",
+        brand: "TOP TOY",
+        collection: "TOP TOY 換裝派對搪膠毛絨系列",
+        nameZh: "蠟筆小新「換裝派對」變裝萌偶吊飾盲盒",
+        nameEn: "TOP TOY Crayon Shin-chan Dress Up Party Vinyl Plush",
+        nameVi: "Bộ sưu tập Tiệc Hóa Trang Gấu Bông Vinyl",
+        material: "PVC 搪膠臉部 ＋ 聚酯纖維毛絨（附掛繩）",
+        size: "高約 13 – 15 cm",
+        priceTWD: 370,
+        boxPriceTWD: 1850,
+        oddsText: "常規 1/5（隱藏款約 1/60）",
+        secretName: "閃亮限定換裝派對隱藏版",
+        highlights: "小新和好夥伴們開啟變裝派對！變身粉紅巧克比鱷魚山、水藍小象／鯊魚裝、毛茸茸小白裝、動感超人戰衣與粉紫肥嘟嘟左衛門！頭套皆可穿脫並附掛繩，掛在包包上回頭率 100%！",
+        sampleModels: ["粉紅巧克比鱷魚山", "超萌毛絨小白裝", "動感超人變裝款", "粉紫左衛門布偶裝", "水藍星星眼萌偶"],
+        svgTheme: { bg: "#FFE3F1", accent: "#FF4D94", icon: "🦖", subIcon: "🐾", label: "可穿脫頭套＋包包掛飾" }
+      },
+      {
+        id: 9,
+        category: "plush",
+        categoryName: "搪膠毛絨",
+        brand: "TOP TOY",
+        collection: "TOP TOY 森林劇場搪膠毛絨系列",
+        nameZh: "蠟筆小新「森林劇場」小動物全家福毛絨盲盒",
+        nameEn: "TOP TOY Crayon Shin-chan Forest Theater Vinyl Plush",
+        nameVi: "Bộ sưu tập Rạp Hát Rừng Xanh Shin-chan",
+        material: "PVC 搪膠臉部 ＋ 柔軟毛絨",
+        size: "高約 9 – 14.5 cm",
+        priceTWD: 420,
+        boxPriceTWD: 2480,
+        oddsText: "常規 1/6（隱藏款約 1/72）",
+        secretName: "森林奇遇隱藏特別版",
+        highlights: "森系療癒感拉滿！小新化身抱著紅蘋果的小刺蝟與小松鼠、手捧草莓的眨眼粉紅垂耳兔、無奈抱松果的浣熊、吐舌小蜜蜂、破殼星星眼小雞與抱著胡蘿蔔的雪白綿羊，表情豐富到讓人想整套端盒！",
+        sampleModels: ["蘋果小刺蝟", "草莓垂耳兔（眨眼）", "破殼星星眼小雞", "胡蘿蔔小綿羊", "吐舌小蜜蜂", "松果小浣熊 / 吃蘋果松鼠"],
+        svgTheme: { bg: "#D8F5A2", accent: "#37B24D", icon: "🐰", subIcon: "🍓", label: "森林動物全家福派對" }
+      },
+      {
+        id: 10,
+        category: "interactive",
+        categoryName: "發條＆萌粒",
+        brand: "春日部精品",
+        collection: "春日部百變萌粒 24+1 全明星系列",
+        nameZh: "蠟筆小新「百變萌粒」25 款角色收藏盲袋",
+        nameEn: "Crayon Shin-chan Chibi Mini Figure 24+1 Collection",
+        nameVi: "Bộ sưu tập Mô Hình Mini Chibi 24+1 Mẫu",
+        material: "環保安全 PVC",
+        size: "高約 3.5 – 4.5 cm（桌上萌粒）",
+        priceTWD: 120,
+        boxPriceTWD: 2400,
+        oddsText: "常規 24 款各 1/24（神秘隱藏款 1/120）",
+        secretName: "紅色剪影神秘隱藏款",
+        highlights: "CP 值最高的桌上療癒軍團！一口氣集結 24 款常規＋1 款未知隱藏款：小警察、畫家小新、露營小象、獅子小新、小白、小黑狗、兔子妮妮、企鵝風間、公主小葵，甚至還有馬卡歐與裘馬，排成一排超級壯觀！",
+        sampleModels: ["小警察小新", "蠟筆畫家小新", "粉紅豬裝小新", "大公雞小新", "藍色小象與小白", "馬卡歐＆裘馬", "1款神秘隱藏版"],
+        svgTheme: { bg: "#E7D9FF", accent: "#7950F2", icon: "🐣", subIcon: "🧩", label: "24款常規 + 1款隱藏萌粒" }
+      },
+      {
+        id: 11,
+        category: "scene",
+        categoryName: "經典場景",
+        brand: "52TOYS",
+        collection: "52TOYS 經典場景系列 (Classic Scenes)",
+        nameZh: "蠟筆小新「經典場景」環遊奇幻造景盲盒",
+        nameEn: "52TOYS Crayon Shin-chan Classic Scenes Series",
+        nameVi: "Bộ sưu tập Cảnh Kinh Điển 52TOYS Shin-chan",
+        material: "PVC / ABS 大份量立體場景",
+        size: "高約 10 – 11 cm",
+        priceTWD: 325,
+        boxPriceTWD: 2400,
+        oddsText: "常規 8 款各 1/8（隱藏款功夫拉麵 1/96）",
+        secretName: "隱藏款：功夫拉麵軟Ｑ拳",
+        highlights: "《仙人掌大襲擊》墨西哥沙鈴小新超搶眼！全套還包含抱著巨兔的妮妮、飛躍屋頂滑翔翼、太空月球登陸、森巴兔裝夢境突擊、森林小泰山與巨浪衝浪小新，每款自帶豐富立體底座與背景配件！",
+        sampleModels: ["仙人掌大突擊（墨西哥裝）", "飛躍屋頂滑翔翼", "月球登陸太空人", "巨浪潮起衝浪", "森林裡的暴風雨", "隱藏款：功夫拉麵"],
+        svgTheme: { bg: "#C5F6FA", accent: "#1098AD", icon: "🌵", subIcon: "🌊", label: "8大經典場景 + 1神秘隱藏" }
+      }
+    ];
+
+    // 狀態管理
+    let currentCategory = "all";
+    let customImages = {}; // { [id]: dataUrl }
+    let pendingUploadId = null;
+    let collectionHistory = [];
+    let activeGachaSeriesId = null;
+    let isPulling = false;
+
+    // 載入 localStorage 中的收集紀錄與自訂圖片
+    try {
+      const savedShelf = localStorage.getItem("shinchan_shelf_v1");
+      if (savedShelf) collectionHistory = JSON.parse(savedShelf);
+      const savedImgs = localStorage.getItem("shinchan_imgs_v1");
+      if (savedImgs) customImages = JSON.parse(savedImgs);
+    } catch (e) {
+      console.warn("無法讀取本機暫存，將使用記憶體模式");
+    }
+
+    // 產生精緻的客製向量插畫 fallback SVG（當無本地檔案時顯示）
+    function buildFallbackSvg(p) {
+      const t = p.svgTheme;
+      return `
+        <div class="svg-fallback" style="background: radial-gradient(circle at 50% 35%, #FFFFFF 0%, ${t.bg} 78%);">
+          <div style="position:relative; width:126px; height:126px; background:#FFF; border:3px solid #23272F; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:4px 4px 0 #23272F;">
+            <span style="font-size:3.8rem; line-height:1;">${t.icon}</span>
+            <span style="position:absolute; right:-8px; bottom:-4px; font-size:2rem; background:${t.accent}; border:2.5px solid #23272F; border-radius:50%; width:46px; height:46px; display:flex; align-items:center; justify-content:center;">${t.subIcon}</span>
+          </div>
+          <div style="margin-top:12px; font-size:0.82rem; font-weight:900; color:#23272F; background:rgba(255,255,255,0.88); border:2px solid #23272F; border-radius:999px; padding:3px 12px;">
+            ${t.label}
+          </div>
+        </div>
+      `;
+    }
+
+    // 圖片載入與自動路徑偵測 (1.png / 1.jpg / 1.webp / images/1.png)
+    function createMediaHTML(p, allowSwapBtn = true) {
+      const customUrl = customImages[p.id];
+      const swapBtn = allowSwapBtn
+        ? `<button class="img-swap-btn" onclick="event.stopPropagation(); triggerSingleUpload(${p.id})">📷 換圖</button>`
+        : "";
+
+      if (customUrl) {
+        return `<img src="${customUrl}" alt="${p.nameZh}" />${swapBtn}`;
+      }
+
+      // 依序嘗試讀取與 HTML 同層或 images/ 資料夾的圖片檔案
+      const candidates = [
+        `${p.id}.png`,
+        `${p.id}.jpg`,
+        `${p.id}.jpeg`,
+        `${p.id}.webp`,
+        `images/${p.id}.png`,
+        `images/${p.id}.jpg`
+      ];
+
+      return `
+        <img
+          src="${candidates[0]}"
+          alt="${p.nameZh}"
+          data-candidates='${JSON.stringify(candidates)}'
+          data-idx="0"
+          onerror="handleImgFallback(this, ${p.id})"
+        />
+        <div class="fallback-slot" style="display:none; width:100%; height:100%;">${buildFallbackSvg(p)}</div>
+        ${swapBtn}
+      `;
+    }
+
+    function handleImgFallback(imgEl, productId) {
+      const list = JSON.parse(imgEl.getAttribute("data-candidates") || "[]");
+      let idx = parseInt(imgEl.getAttribute("data-idx") || "0", 10) + 1;
+      if (idx < list.length) {
+        imgEl.setAttribute("data-idx", String(idx));
+        imgEl.src = list[idx];
+      } else {
+        imgEl.style.display = "none";
+        const slot = imgEl.nextElementSibling;
+        if (slot) slot.style.display = "flex";
+      }
+    }
+
+    // 渲染商品卡片
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const keyword = document.getElementById("searchInput").value.trim().toLowerCase();
+
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = currentCategory === "all" || p.category === currentCategory;
+        const textPool = `${p.nameZh} ${p.nameEn} ${p.nameVi} ${p.collection} ${p.brand} ${p.highlights}`.toLowerCase();
+        const matchSearch = !keyword || textPool.includes(keyword);
+        return matchCat && matchSearch;
+      });
+
+      document.getElementById("resultCount").textContent = `顯示 ${filtered.length} 款商品系列（共 ${PRODUCTS.length} 款）`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div style="grid-column:1/-1; text-align:center; padding:50px 20px; background:#FFF; border:3px solid #23272F; border-radius:20px;">
+            <div style="font-size:3rem;">🧐</div>
+            <h3 style="margin:8px 0;">找不到符合的小新公仔耶！</h3>
+            <p style="color:var(--muted);">試試看切換其他分類，或清空搜尋關鍵字吧。</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <article class="product-card" onclick="openDetailModal(${p.id})" style="cursor:pointer;">
+          <div class="card-media">
+            <span class="tag-top-left">${p.categoryName}</span>
+            <span class="tag-top-right">NT$ ${p.priceTWD}</span>
+            ${createMediaHTML(p, true)}
+          </div>
+          <div class="card-body">
+            <span class="series-badge">🏷️ ${p.collection}</span>
+            <h3 class="title-zh">${p.nameZh}</h3>
+
+            <div class="title-langs">
+              <div><span class="lang-label">EN</span><span>${p.nameEn}</span></div>
+              <div><span class="lang-label vi">VN</span><span>${p.nameVi}</span></div>
+            </div>
+
+            <div class="specs-grid">
+              <div class="spec-item">
+                <strong>🧱 材質與尺寸</strong>
+                <span>${p.material.split(" ")[0]} / ${p.size.replace("高約 ", "")}</span>
+              </div>
+              <div class="spec-item">
+                <strong>🎲 中獎機率</strong>
+                <span>${p.oddsText}</span>
+              </div>
+            </div>
+
+            <p class="highlight-text">${p.highlights}</p>
+
+            <div class="card-footer">
+              <button class="btn btn-white" onclick="event.stopPropagation(); openDetailModal(${p.id})">
+                🔎 完整規格
+              </button>
+              <button class="btn btn-primary" onclick="event.stopPropagation(); openGachaModal(${p.id})">
+                🎁 試抽此盒
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // 分類按鈕事件
+    document.getElementById("filterPills").addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentCategory = btn.getAttribute("data-cat");
+      renderProducts();
+    });
+
+    // 單張圖片替換
+    function triggerSingleUpload(id) {
+      pendingUploadId = id;
+      document.getElementById("singleFileInput").click();
+    }
+
+    function handleSingleUpload(files) {
+      if (!files || !files[0] || !pendingUploadId) return;
+      readImageAsDataURL(files[0], (dataUrl) => {
+        customImages[pendingUploadId] = dataUrl;
+        saveCustomImages();
+        renderProducts();
+      });
+    }
+
+    // 批次匯入 11 張圖片
+    function handleBatchUpload(files) {
+      if (!files || files.length === 0) return;
+      const sortedFiles = Array.from(files).sort((a, b) =>
+        a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" })
+      );
+
+      let loadedCount = 0;
+      sortedFiles.slice(0, PRODUCTS.length).forEach((file, index) => {
+        const targetId = PRODUCTS[index].id;
+        readImageAsDataURL(file, (dataUrl) => {
+          customImages[targetId] = dataUrl;
+          loadedCount++;
+          if (loadedCount === Math.min(sortedFiles.length, PRODUCTS.length)) {
+            saveCustomImages();
+            renderProducts();
+            alert(`🎉 已成功匯入 ${loadedCount} 張商品實拍圖片！`);
+          }
+        });
+      });
+    }
+
+    function readImageAsDataURL(file, callback) {
+      const reader = new FileReader();
+      reader.onload = (e) => callback(e.target.result);
+      reader.readAsDataURL(file);
+    }
+
+    function saveCustomImages() {
+      try {
+        localStorage.setItem("shinchan_imgs_v1", JSON.stringify(customImages));
+      } catch (e) {
+        // 若圖片總容量超過瀏覽器 localStorage 限制，仍可於本次工作階段正常顯示
+      }
+    }
+
+    function resetCustomImages() {
+      customImages = {};
+      localStorage.removeItem("shinchan_imgs_v1");
+      renderProducts();
+    }
+
+    // 拖曳上傳區支援
+    const dropZone = document.getElementById("dropZone");
+    ["dragenter", "dragover"].forEach(ev => {
+      dropZone.addEventListener(ev, (e) => {
+        e.preventDefault();
+        dropZone.classList.add("drag-over");
+      });
+    });
+    ["dragleave", "drop"].forEach(ev => {
+      dropZone.addEventListener(ev, (e) => {
+        e.preventDefault();
+        dropZone.classList.remove("drag-over");
+      });
+    });
+    dropZone.addEventListener("drop", (e) => {
+      const files = e.dataTransfer.files;
+      if (files && files.length > 0) handleBatchUpload(files);
+    });
+
+    // 商品詳情彈窗
+    function openDetailModal(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      const content = document.getElementById("detailContent");
+      content.innerHTML = `
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap:22px; align-items:start;">
+          <div style="border:3.5px solid var(--ink); border-radius:20px; overflow:hidden; background:#FFF7D6; height:280px; display:flex; align-items:center; justify-content:center; position:relative;">
+            ${createMediaHTML(p, false)}
+          </div>
+          <div>
+            <span class="series-badge">${p.brand} ‧ ${p.collection}</span>
+            <h2 style="font-size:1.42rem; font-weight:900; margin:8px 0;">${p.nameZh}</h2>
+            <div class="title-langs" style="margin-bottom:12px;">
+              <div><span class="lang-label">英文名稱</span><span>${p.nameEn}</span></div>
+              <div><span class="lang-label vi">越南語名稱</span><span>${p.nameVi}</span></div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:7px; font-size:0.9rem; margin-bottom:14px;">
+              <div><strong>💰 參考售價：</strong><span style="color:var(--shin-red); font-weight:900; font-size:1.1rem;">NT$ ${p.priceTWD}</span> / 單抽（端盒約 NT$ ${p.boxPriceTWD}）</div>
+              <div><strong>🧱 材質規格：</strong>${p.material}</div>
+              <div><strong>📏 公仔尺寸：</strong>${p.size}</div>
+              <div><strong>🎯 中獎機率：</strong>${p.oddsText}</div>
+              <div><strong>🌟 傳說隱藏款：</strong>${p.secretName}</div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:16px; background:#FFF9DF; border:2.5px solid var(--ink); border-radius:16px; padding:14px 16px;">
+          <strong style="display:block; margin-bottom:4px;">✨ 商品亮點介紹</strong>
+          <p style="font-size:0.94rem; color:#333;">${p.highlights}</p>
+        </div>
+        <div style="margin-top:14px;">
+          <strong style="font-size:0.88rem;">🎨 系列收錄代表造型：</strong>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;">
+            ${p.sampleModels.map(m => `<span style="background:#EEF2F7; border:1.5px solid var(--ink); border-radius:999px; padding:3px 10px; font-size:0.8rem; font-weight:700;">${m}</span>`).join("")}
+          </div>
+        </div>
+        <div style="margin-top:20px; display:flex; gap:10px; justify-content:flex-end;">
+          <button class="btn btn-gacha" onclick="closeModal('detailModal'); openGachaModal(${p.id})">🎁 馬上線上抽這一盒！</button>
+        </div>
+      `;
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    // 線上開盲盒彈窗
+    function openGachaModal(seriesId) {
+      activeGachaSeriesId = seriesId;
+      const target = seriesId ? PRODUCTS.find(p => p.id === seriesId) : null;
+
+      document.getElementById("gachaBoxArea").style.display = "block";
+      document.getElementById("gachaResultArea").style.display = "none";
+      document.getElementById("gachaBox").classList.remove("shaking");
+      document.getElementById("pullBtn").disabled = false;
+
+      if (target) {
+        document.getElementById("gachaModalTitle").textContent = `🎁 指定系列抽盒：${target.collection}`;
+        document.getElementById("gachaBoxLabel").textContent = target.nameZh.slice(0, 12) + "...";
+        document.getElementById("gachaBoxEmoji").textContent = target.svgTheme.icon;
+      } else {
+        document.getElementById("gachaModalTitle").textContent = "🎁 線上開盲盒：命運的盲抽時刻！";
+        document.getElementById("gachaBoxLabel").textContent = "全館 11 系列隨機驚喜盒";
+        document.getElementById("gachaBoxEmoji").textContent = "📦";
+      }
+
+      document.getElementById("gachaModal").classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    // 點擊背景關閉彈窗
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) backdrop.classList.remove("open");
+      });
+    });
+
+    // 執行線上開盲盒動畫與隨機抽選邏輯
+    function triggerPull() {
+      if (isPulling) return;
+      isPulling = true;
+
+      const box = document.getElementById("gachaBox");
+      const btn = document.getElementById("pullBtn");
+      const label = document.getElementById("gachaBoxLabel");
+
+      btn.disabled = true;
+      box.classList.add("shaking");
+      label.textContent = "喀啦喀啦... 感應手感中！";
+
+      setTimeout(() => {
+        box.classList.remove("shaking");
+        isPulling = false;
+
+        // 決定抽中的系列
+        const drawnProduct = activeGachaSeriesId
+          ? PRODUCTS.find(p => p.id === activeGachaSeriesId)
+          : PRODUCTS[Math.floor(Math.random() * PRODUCTS.length)];
+
+        // 模擬稀有度（隱藏款約 8% 驚喜體驗機率，熱門款 27%，常規款 65%）
+        const roll = Math.random();
+        let rarityType = "common";
+        let rarityText = "⭐ 常規可愛款";
+        let pulledModel = drawnProduct.sampleModels[Math.floor(Math.random() * drawnProduct.sampleModels.length)];
+
+        if (roll < 0.10) {
+          rarityType = "secret";
+          rarityText = "🌟 歐氣爆發！傳說隱藏款！";
+          pulledModel = drawnProduct.secretName;
+        } else if (roll < 0.36) {
+          rarityType = "rare";
+          rarityText = "🔥 熱門人氣主推款";
+          pulledModel = drawnProduct.sampleModels[0];
+        }
+
+        // 記錄至戰利品櫃
+        collectionHistory.unshift({
+          id: drawnProduct.id,
+          series: drawnProduct.collection,
+          model: pulledModel,
+          rarity: rarityType,
+          priceTWD: drawnProduct.priceTWD
+        });
+        if (collectionHistory.length > 30) collectionHistory.pop();
+        try {
+          localStorage.setItem("shinchan_shelf_v1", JSON.stringify(collectionHistory));
+        } catch (e) {}
+        renderShelf();
+
+        // 噴發彩紙特效
+        launchConfetti(rarityType === "secret" ? 45 : 22);
+
+        // 顯示開盒結果
+        document.getElementById("gachaBoxArea").style.display = "none";
+        const resultArea = document.getElementById("gachaResultArea");
+        resultArea.style.display = "block";
+        resultArea.innerHTML = `
+          <div class="gacha-result-card">
+            <span class="rarity-banner rarity-${rarityType}">${rarityText}</span>
+            <div class="gacha-result-grid">
+              <div class="gacha-img-box">
+                ${createMediaHTML(drawnProduct, false)}
+              </div>
+              <div>
+                <div style="font-size:0.82rem; font-weight:800; color:var(--muted);">${drawnProduct.collection}</div>
+                <h3 style="font-size:1.35rem; font-weight:900; margin:4px 0;">抽中：「${pulledModel}」</h3>
+                <div style="font-size:0.9rem; font-weight:700; color:var(--shin-red); margin-bottom:8px;">
+                  參考價值：NT$ ${rarityType === "secret" ? drawnProduct.priceTWD * 3 : drawnProduct.priceTWD}
+                </div>
+                <div class="title-langs" style="margin-bottom:10px;">
+                  <div><span class="lang-label">EN</span><span>${drawnProduct.nameEn}</span></div>
+                  <div><span class="lang-label vi">VN</span><span>${drawnProduct.nameVi}</span></div>
+                </div>
+                <p style="font-size:0.86rem; color:#444;">${drawnProduct.highlights}</p>
+              </div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:18px;">
+              <button class="btn btn-gacha" onclick="openGachaModal(${activeGachaSeriesId})">🔁 再抽一盒！</button>
+              <button class="btn btn-primary" onclick="openGachaModal(null)">🎲 改抽全系列隨機</button>
+              <button class="btn btn-white" onclick="closeModal('gachaModal')">✔️ 收進戰利品櫃</button>
+            </div>
+          </div>
+        `;
+      }, 900);
+    }
+
+    // 渲染戰利品櫃
+    function renderShelf() {
+      const summary = document.getElementById("collectionSummary");
+      const container = document.getElementById("shelfItems");
+
+      if (collectionHistory.length === 0) {
+        summary.textContent = "您目前尚未抽盒，快點擊「線上開盲盒」開始收集吧！";
+        container.innerHTML = "";
+        return;
+      }
+
+      const secretCount = collectionHistory.filter(i => i.rarity === "secret").length;
+      summary.textContent = `累計已拆開 ${collectionHistory.length} 盒盲盒 ‧ 成功捕獲 ${secretCount} 款傳說隱藏版！`;
+
+      container.innerHTML = collectionHistory.map(item => `
+        <div class="shelf-chip ${item.rarity === "secret" ? "secret" : ""}">
+          <span>${item.rarity === "secret" ? "👑" : item.rarity === "rare" ? "🔥" : "🧸"}</span>
+          <span>${item.model}</span>
+          <span style="color:var(--muted); font-size:0.75rem;">(${item.series.replace("系列", "")})</span>
+        </div>
+      `).join("");
+    }
+
+    function clearCollection() {
+      collectionHistory = [];
+      localStorage.removeItem("shinchan_shelf_v1");
+      renderShelf();
+    }
+
+    // 彩紙慶祝特效
+    function launchConfetti(count) {
+      const colors = ["#FF4757", "#FFD32A", "#2ED573", "#37A2FF", "#FF85A2"];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("div");
+        el.className = "confetti-piece";
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.top = -15 + "px";
+        el.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        el.style.border = "1.5px solid #23272F";
+        el.style.animationDuration = (1.4 + Math.random() * 1.4) + "s";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 3000);
+      }
+    }
+
+    // 初始化頁面
+    renderProducts();
+    renderShelf();
+  </script>
+</body>
+</html>
